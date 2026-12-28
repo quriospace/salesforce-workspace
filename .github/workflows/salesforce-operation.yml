@@ -22,28 +22,28 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: salesforce-\${{ inputs.target_environment }}
+  group: salesforce-${{ inputs.target_environment }}
   cancel-in-progress: false
 jobs:
   execute:
-    if: \${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     environment:
-      name: \${{ inputs.target_environment }}
+      name: ${{ inputs.target_environment }}
     permissions:
       contents: read
     steps:
       - name: Validate operation inputs
         env:
-          OP: \${{ inputs.operation }}
-          MANIFEST: \${{ inputs.manifest }}
-          SOURCE: \${{ inputs.source_dir }}
-          TYPE: \${{ inputs.metadata_type }}
-          APEX: \${{ inputs.apex_file }}
-          TESTS: \${{ inputs.apex_tests }}
-          SOQL: \${{ inputs.soql }}
-          ENVIRONMENT: \${{ inputs.target_environment }}
-          CONFIRM: \${{ inputs.confirm_production }}
+          OP: ${{ inputs.operation }}
+          MANIFEST: ${{ inputs.manifest }}
+          SOURCE: ${{ inputs.source_dir }}
+          TYPE: ${{ inputs.metadata_type }}
+          APEX: ${{ inputs.apex_file }}
+          TESTS: ${{ inputs.apex_tests }}
+          SOQL: ${{ inputs.soql }}
+          ENVIRONMENT: ${{ inputs.target_environment }}
+          CONFIRM: ${{ inputs.confirm_production }}
         run: |
           set -euo pipefail
           case "$OP" in
@@ -66,17 +66,17 @@ jobs:
         run: npm ci
       - name: Install pinned Salesforce CLI
         env:
-          SF_CLI_VERSION: \${{ vars.SF_CLI_VERSION }}
+          SF_CLI_VERSION: ${{ vars.SF_CLI_VERSION }}
         run: |
           set -euo pipefail
           [[ "$SF_CLI_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Configure exact SF_CLI_VERSION in this Environment." >&2; exit 2; }
           npm install --global "@salesforce/cli@$SF_CLI_VERSION"
       - name: Authenticate with JWT
         env:
-          SF_LOGIN_URL: \${{ vars.SF_LOGIN_URL }}
-          SF_CLIENT_ID: \${{ vars.SF_CLIENT_ID }}
-          SF_USERNAME: \${{ vars.SF_USERNAME }}
-          SF_JWT_PRIVATE_KEY: \${{ secrets.SF_JWT_PRIVATE_KEY }}
+          SF_LOGIN_URL: ${{ vars.SF_LOGIN_URL }}
+          SF_CLIENT_ID: ${{ vars.SF_CLIENT_ID }}
+          SF_USERNAME: ${{ vars.SF_USERNAME }}
+          SF_JWT_PRIVATE_KEY: ${{ secrets.SF_JWT_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           test -n "$SF_LOGIN_URL" && test -n "$SF_CLIENT_ID" && test -n "$SF_USERNAME" && test -n "$SF_JWT_PRIVATE_KEY"
@@ -87,13 +87,13 @@ jobs:
           rm -f "$key"
       - name: Run selected operation
         env:
-          OP: \${{ inputs.operation }}
-          MANIFEST: \${{ inputs.manifest }}
-          SOURCE: \${{ inputs.source_dir }}
-          TYPE: \${{ inputs.metadata_type }}
-          APEX: \${{ inputs.apex_file }}
-          TESTS: \${{ inputs.apex_tests }}
-          SOQL: \${{ inputs.soql }}
+          OP: ${{ inputs.operation }}
+          MANIFEST: ${{ inputs.manifest }}
+          SOURCE: ${{ inputs.source_dir }}
+          TYPE: ${{ inputs.metadata_type }}
+          APEX: ${{ inputs.apex_file }}
+          TESTS: ${{ inputs.apex_tests }}
+          SOQL: ${{ inputs.soql }}
         run: |
           set -euo pipefail
           target="ci-target"

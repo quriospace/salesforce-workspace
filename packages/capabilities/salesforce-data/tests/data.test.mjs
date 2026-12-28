@@ -6,7 +6,7 @@ test("data capability exposes read-only query with explicit org and bounded inpu
   let call;
   const capability = createSalesforceDataCapability({
     provider: { async query(input) { call = input; return { records: [] }; } },
-    maxQueryLength: 20,
+    maxQueryLength: 30,
   });
   await assert.rejects(capability.query({ soql: "SELECT Id FROM Account" }), /targetOrg/);
   await assert.rejects(capability.query({ targetOrg: "dev", soql: "SELECT Id FROM Account WHERE Name != null" }), /length limit/);

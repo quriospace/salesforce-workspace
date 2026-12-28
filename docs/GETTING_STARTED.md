@@ -1,6 +1,8 @@
 # Setup
 
-Keep Creator Workspace and Salesforce Workspace as sibling repositories. Install their dependencies independently with npm ci. Run npm run cw:prepare, npm run cw:validate, npm run validate:workspace and npm test.
+Keep Creator Workspace and Salesforce Workspace as sibling repositories. Install their dependencies independently with npm ci. Run npm run cw:validate, npm run validate:workspace and npm test.
+
+The cw script delegates to the sibling Creator Workspace CLI. Since that sibling checkout is already the registered local workspace source, do not run workspaces prepare against it: Creator Workspace deliberately refuses to overwrite a pre-existing workspace directory. Use the Creator Workspace preparation workflow only when materializing a missing registered remote workspace from a supported bootstrap context.
 
 Install Salesforce CLI locally and authenticate using sf org login web --alias development. Salesforce CLI is an external executable and is not installed dynamically by package operations.
 

@@ -9,13 +9,12 @@
 - [x] Machine-readable command catalog and shared JSON input schema.
 - [x] Dedicated trusted GitHub Actions workflow with fixed operation selector, main-ref gate, environment-scoped JWT auth, concurrency and Production mutation confirmation.
 - [x] HousieSalesforce ownership boundary documented; sf-augment dependency deliberately deferred while its bootstrap PR remains open.
-- [x] One consolidated follow-up commit; initial architecture commit preserved.
+- [x] Creator Workspace package validation passed for all six Salesforce packages.
+- [x] Workspace package tests and command-catalog validation passed in GitHub Actions.
+- [x] One consolidated implementation commit and a small corrective commit preserving pushed history.
 
 ## Validation still required
-- [ ] npm ci and lockfile validation on this branch.
-- [ ] npm test on this branch.
-- [ ] npm run validate:workspace.
-- [ ] Creator Workspace workspace preparation and package validation against a sibling checkout.
+- [ ] Run a clean npm ci from a fresh consumer checkout.
 - [ ] Salesforce CLI command smoke tests against a Developer Org.
 - [ ] Authenticated Developer Org workflow_dispatch smoke test.
 - [ ] Verify Production Environment reviewer protection in each consumer.

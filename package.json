@@ -1,33 +1,15 @@
 {
-  "name": "@salesforce-workspace/root",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "packageManager": "npm@10.9.2",
-  "engines": {
-    "node": ">=22.0.0",
-    "npm": ">=10.0.0"
-  },
-  "workspaces": [
-    "packages/capabilities/*",
-    "packages/providers/*",
-    "packages/integrations/*"
-  ],
-  "scripts": {
-    "cw": "node ../creator-workspace/packages/platform/cli/bin/cw.mjs",
-    "cw:prepare": "npm run cw -- workspaces prepare",
-    "cw:validate": "npm run cw -- validate packages --group must",
-    "validate:workspace": "node scripts/validate.mjs",
-    "test": "npm test --workspaces --if-present"
-  },
-  "creatorWorkspace": {
-    "contractVersion": 1,
-    "workspaces": [
-      {
-        "path": "../creator-workspace",
-        "repository": "quriospace/creator-workspace",
-        "ref": "main"
-      }
-    ]
-  }
+ "name":"@salesforce-workspace/root","version":"0.1.0","private":true,"type":"module","packageManager":"npm@10.9.2",
+ "engines":{"node":">=22.0.0","npm":">=10.0.0"},
+ "workspaces":["packages/capabilities/*","packages/providers/*","packages/integrations/*"],
+ "scripts":{
+  "cw":"node ../creator-workspace/packages/platform/cli/bin/cw.mjs","cw:prepare":"npm run cw -- workspaces prepare","cw:validate":"npm run cw -- validate packages --group must",
+  "validate:workspace":"node scripts/validate.mjs","test":"node scripts/test-workspaces.mjs","sf":"node scripts/sf.mjs",
+  "sf:org:list":"node scripts/sf.mjs org.list","sf:org:inspect":"node scripts/sf.mjs org.inspect",
+  "sf:metadata:discover":"node scripts/sf.mjs metadata.discover","sf:metadata:retrieve":"node scripts/sf.mjs metadata.retrieve",
+  "sf:metadata:diff":"node scripts/sf.mjs metadata.diff","sf:metadata:validate":"node scripts/sf.mjs metadata.validate",
+  "sf:metadata:deploy":"node scripts/sf.mjs metadata.deploy","sf:apex:run":"node scripts/sf.mjs apex.execute",
+  "sf:apex:test":"node scripts/sf.mjs apex.test","sf:data:query":"node scripts/sf.mjs data.query","sf:diagnostics:logs":"node scripts/sf.mjs diagnostics.logs"
+ },
+ "creatorWorkspace":{"contractVersion":1,"workspaces":[{"path":"../creator-workspace","repository":"quriospace/creator-workspace","ref":"main"}]}
 }

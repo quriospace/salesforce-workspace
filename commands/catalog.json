@@ -1,0 +1,15 @@
+{
+ "contractVersion":1,"name":"salesforce-workspace","commands":[
+  {"id":"org.list","npm":"sf:org:list","safety":"read-only","options":[]},
+  {"id":"org.inspect","npm":"sf:org:inspect","safety":"read-only","required":["target-org"]},
+  {"id":"metadata.discover","npm":"sf:metadata:discover","safety":"read-only","required":["target-org","metadata-type"]},
+  {"id":"metadata.retrieve","npm":"sf:metadata:retrieve","safety":"local-write","required":["target-org","manifest"]},
+  {"id":"metadata.diff","npm":"sf:metadata:diff","safety":"read-only","required":["target-org"]},
+  {"id":"metadata.validate","npm":"sf:metadata:validate","safety":"remote-validation","required":["target-org"]},
+  {"id":"metadata.deploy","npm":"sf:metadata:deploy","safety":"remote-mutation","required":["target-org"]},
+  {"id":"apex.execute","npm":"sf:apex:run","safety":"remote-mutation","required":["target-org","apex-file"]},
+  {"id":"apex.test","npm":"sf:apex:test","safety":"remote-test","required":["target-org","tests"]},
+  {"id":"data.query","npm":"sf:data:query","safety":"read-only","required":["target-org","soql"]},
+  {"id":"diagnostics.logs","npm":"sf:diagnostics:logs","safety":"read-only","required":["target-org"]}
+ ]
+}

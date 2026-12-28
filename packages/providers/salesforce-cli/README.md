@@ -1,5 +1,5 @@
 # Salesforce CLI provider
 
-Operational provider implemented with the Salesforce CLI executable (`sf`). The executable must be installed and authenticated before use. This package never installs or updates the CLI.
+Operational provider implemented with the Salesforce CLI executable (sf). Install a reviewed CLI version and authenticate before use; this package never installs or updates the CLI.
 
-The public API is `createSalesforceCliProvider(options)`. All commands use `spawn` with argument arrays (no shell). Org display output is normalized through an allowlist; raw JSON containing tokens is never returned.
+The public API is createSalesforceCliProvider(options). Operations include org list/inspect, metadata discovery/retrieve/preview/deploy, Apex execute/test, SELECT-only SOQL and Apex log listing. All commands use spawn with argument arrays and shell:false. File paths are constrained to the project root. Org display uses an allowlist and returned structured data is recursively redacted.

@@ -1,22 +1,11 @@
 {
-  "name": "@salesforce-workspace/provider-salesforce-cli",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "exports": { ".": "./src/index.mjs", "./package.json": "./package.json" },
-  "salesforceWorkspaceProvider": {
-    "contractVersion": 1,
-    "id": "salesforce-cli",
-    "provides": [
-      "salesforce.provider.org.list",
-      "salesforce.provider.org.inspect",
-      "salesforce.provider.metadata.retrieve",
-      "salesforce.provider.metadata.deploy",
-      "salesforce.provider.apex.execute",
-      "salesforce.provider.apex.test"
-    ]
-  },
-  "scripts": { "test": "node --test tests/*.test.mjs" },
-  "creatorWorkspaceValidation": { "groups": { "must": ["test"] } },
-  "engines": { "node": ">=22.0.0" }
+  "name":"@salesforce-workspace/provider-salesforce-cli",
+  "version":"0.1.0",
+  "private":true,
+  "type":"module",
+  "exports":{".":"./src/index.mjs","./package.json":"./package.json"},
+  "salesforceWorkspaceProvider":{"contractVersion":1,"id":"salesforce-cli","provides":["salesforce.provider.org.list","salesforce.provider.org.inspect","salesforce.provider.metadata.discover","salesforce.provider.metadata.retrieve","salesforce.provider.metadata.preview","salesforce.provider.metadata.deploy","salesforce.provider.apex.execute","salesforce.provider.apex.test","salesforce.provider.data.query","salesforce.provider.diagnostics.logs"]},
+  "scripts":{"test":"node --test tests/*.test.mjs"},
+  "creatorWorkspaceValidation":{"groups":{"must":["test"]}},
+  "engines":{"node":">=22.0.0"}
 }

@@ -1,0 +1,115 @@
+name: Salesforce operation
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Fixed Salesforce operation
+        required: true
+        type: choice
+        options: [org.list, org.inspect, metadata.discover, metadata.retrieve, metadata.diff, metadata.validate, metadata.deploy, apex.test, apex.execute, data.query, diagnostics.logs]
+      target_environment:
+        description: Consumer GitHub Environment
+        required: true
+        type: choice
+        options: [Development, UAT, Production]
+      manifest: {description: Project-relative package.xml, required: false, type: string}
+      source_dir: {description: Project-relative source directory, required: false, type: string}
+      metadata_type: {description: Metadata type, required: false, type: string}
+      apex_file: {description: Project-relative Apex file, required: false, type: string}
+      apex_tests: {description: Comma-separated Apex test classes, required: false, type: string}
+      soql: {description: SELECT-only SOQL, required: false, type: string}
+      confirm_production: {description: Confirm Production mutation, required: false, default: false, type: boolean}
+permissions:
+  contents: read
+concurrency:
+  group: salesforce-\${{ inputs.target_environment }}
+  cancel-in-progress: false
+jobs:
+  execute:
+    if: \${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: \${{ inputs.target_environment }}
+    permissions:
+      contents: read
+    steps:
+      - name: Validate operation inputs
+        env:
+          OP: \${{ inputs.operation }}
+          MANIFEST: \${{ inputs.manifest }}
+          SOURCE: \${{ inputs.source_dir }}
+          TYPE: \${{ inputs.metadata_type }}
+          APEX: \${{ inputs.apex_file }}
+          TESTS: \${{ inputs.apex_tests }}
+          SOQL: \${{ inputs.soql }}
+          ENVIRONMENT: \${{ inputs.target_environment }}
+          CONFIRM: \${{ inputs.confirm_production }}
+        run: |
+          set -euo pipefail
+          case "$OP" in
+            org.list) ;;
+            org.inspect|diagnostics.logs) ;;
+            metadata.discover) test -n "$TYPE" ;;
+            metadata.retrieve) test -n "$MANIFEST" ;;
+            metadata.diff|metadata.validate|metadata.deploy) test -n "$MANIFEST" || test -n "$SOURCE" ;;
+            apex.test) test -n "$TESTS" ;;
+            apex.execute) test -n "$APEX" ;;
+            data.query) [[ "$SOQL" =~ ^[[:space:]]*SELECT[[:space:]] ]] ;;
+            *) echo "Unsupported operation" >&2; exit 2 ;;
+          esac
+          if [[ "$ENVIRONMENT" == "Production" && ( "$OP" == "metadata.deploy" || "$OP" == "apex.execute" ) && "$CONFIRM" != "true" ]]; then echo "Production mutation requires confirmation." >&2; exit 2; fi
+      - uses: actions/checkout@v4
+        with: {ref: main, persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - name: Install dependencies
+        run: npm ci
+      - name: Install pinned Salesforce CLI
+        env:
+          SF_CLI_VERSION: \${{ vars.SF_CLI_VERSION }}
+        run: |
+          set -euo pipefail
+          [[ "$SF_CLI_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Configure exact SF_CLI_VERSION in this Environment." >&2; exit 2; }
+          npm install --global "@salesforce/cli@$SF_CLI_VERSION"
+      - name: Authenticate with JWT
+        env:
+          SF_LOGIN_URL: \${{ vars.SF_LOGIN_URL }}
+          SF_CLIENT_ID: \${{ vars.SF_CLIENT_ID }}
+          SF_USERNAME: \${{ vars.SF_USERNAME }}
+          SF_JWT_PRIVATE_KEY: \${{ secrets.SF_JWT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$SF_LOGIN_URL" && test -n "$SF_CLIENT_ID" && test -n "$SF_USERNAME" && test -n "$SF_JWT_PRIVATE_KEY"
+          umask 077
+          key="$RUNNER_TEMP/sf-jwt.key"
+          printf '%s\n' "$SF_JWT_PRIVATE_KEY" > "$key"
+          sf org login jwt --client-id "$SF_CLIENT_ID" --username "$SF_USERNAME" --jwt-key-file "$key" --instance-url "$SF_LOGIN_URL" --alias ci-target
+          rm -f "$key"
+      - name: Run selected operation
+        env:
+          OP: \${{ inputs.operation }}
+          MANIFEST: \${{ inputs.manifest }}
+          SOURCE: \${{ inputs.source_dir }}
+          TYPE: \${{ inputs.metadata_type }}
+          APEX: \${{ inputs.apex_file }}
+          TESTS: \${{ inputs.apex_tests }}
+          SOQL: \${{ inputs.soql }}
+        run: |
+          set -euo pipefail
+          target="ci-target"
+          case "$OP" in
+            org.list) npm run sf:org:list ;;
+            org.inspect) npm run sf:org:inspect -- --target-org "$target" ;;
+            metadata.discover) npm run sf:metadata:discover -- --target-org "$target" --metadata-type "$TYPE" ;;
+            metadata.retrieve) npm run sf:metadata:retrieve -- --target-org "$target" --manifest "$MANIFEST" ;;
+            metadata.diff|metadata.validate|metadata.deploy)
+              script="sf:metadata:diff"; [[ "$OP" == metadata.validate ]] && script="sf:metadata:validate"; [[ "$OP" == metadata.deploy ]] && script="sf:metadata:deploy"
+              if [[ -n "$MANIFEST" ]]; then npm run "$script" -- --target-org "$target" --manifest "$MANIFEST"; else npm run "$script" -- --target-org "$target" --source-dir "$SOURCE"; fi ;;
+            apex.test) npm run sf:apex:test -- --target-org "$target" --tests "$TESTS" ;;
+            apex.execute) npm run sf:apex:run -- --target-org "$target" --apex-file "$APEX" ;;
+            data.query) npm run sf:data:query -- --target-org "$target" --soql "$SOQL" ;;
+            diagnostics.logs) npm run sf:diagnostics:logs -- --target-org "$target" ;;
+          esac
+      - name: Clean up Salesforce auth state
+        if: always()
+        run: rm -rf "$HOME/.sf" "$HOME/.sfdx" "$HOME/.local/share/sf" "$RUNNER_TEMP/sf-jwt.key"

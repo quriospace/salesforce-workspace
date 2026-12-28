@@ -1,19 +1,19 @@
 # Salesforce command catalog
 
-The catalog is a contract for agent discoverability. A command is considered available only after its implementation, input schema, safety classification, tests and execution path exist.
+The executable registry is commands/catalog.json. Run commands using npm run sf:<operation> -- <options>.
 
-| ID | Command | Inputs | Side effects | Status |
-| --- | --- | --- | --- | --- |
-| org.list | `sf:org:list` | none | read-only | planned |
-| org.inspect | `sf:org:inspect` | target org | read-only | planned |
-| metadata.discover | `sf:metadata:discover` | target org, metadata type | read-only | planned |
-| metadata.retrieve | `sf:metadata:retrieve` | target org, manifest/output path | local write | planned |
-| metadata.diff | `sf:metadata:diff` | target org, local source | read-only | planned |
-| metadata.validate | `sf:metadata:validate` | target org, manifest/source | remote validation | planned |
-| metadata.deploy | `sf:metadata:deploy` | target org, manifest/source | remote mutation | planned |
-| apex.execute | `sf:apex:run` | target org, Apex file | remote mutation | planned |
-| apex.test | `sf:apex:test` | target org, test selection | remote test | planned |
-| data.query | `sf:data:query` | target org, SOQL | read-only | planned |
-| diagnostics.logs | `sf:diagnostics:logs` | target org, filters | read-only | planned |
+| Command | Purpose | Safety |
+|---|---|---|
+| sf:org:list | List authenticated orgs | Read-only |
+| sf:org:inspect -- --target-org alias | Inspect named org | Read-only |
+| sf:metadata:discover -- --target-org alias --metadata-type ApexClass | Discover components | Read-only |
+| sf:metadata:retrieve -- --target-org alias --manifest manifest/package.xml | Retrieve metadata | Local write |
+| sf:metadata:diff -- --target-org alias --manifest manifest/package.xml | Preview deployment | Read-only |
+| sf:metadata:validate -- --target-org alias --manifest manifest/package.xml | Check-only deployment | Remote validation |
+| sf:metadata:deploy -- --target-org alias --manifest manifest/package.xml | Deploy metadata | Remote mutation |
+| sf:apex:run -- --target-org alias --apex-file scripts/run.apex | Execute Apex | Remote mutation |
+| sf:apex:test -- --target-org alias --tests TestA,TestB | Run tests | Remote test |
+| sf:data:query -- --target-org alias --soql "SELECT Id FROM Account" | Query data | Read-only |
+| sf:diagnostics:logs -- --target-org alias | List Apex logs | Read-only |
 
-Each eventual catalog entry must include description, input/output JSON schema, required capability, supported provider, safety class, required permissions, confirmation requirements, examples and normalized error codes. Do not infer an available command from a documentation row.
+All remote operations require an explicit org alias. File paths must stay under the project root. Query accepts SELECT only. The local Salesforce CLI must be installed and authenticated.

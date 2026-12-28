@@ -1,34 +1,18 @@
 # Salesforce Workspace
 
-Salesforce Workspace is a Creator Workspace consumer workspace that contributes Salesforce-specific capabilities, providers, integrations, commands and trusted GitHub Actions execution to the Creator Workspace platform.
-
-It is an extension of Creator Workspace, not a parallel platform. It does not fork or replace the `cw` CLI, workspace registry, runtime, orchestration, package contracts or generic operation engine.
+Salesforce Workspace is a Creator Workspace consumer extension. It adds Salesforce-specific capabilities, providers, local command adapters, agent-facing command schemas and a trusted GitHub Actions operation workflow. It does not recreate the Creator Workspace CLI, registry, runtime, orchestration or operation engine.
 
 ## Start here
+1. Read AGENTS.md and docs/ARCHITECTURE.md.
+2. Follow docs/GETTING_STARTED.md.
+3. Review docs/CAPABILITIES_AND_PROVIDERS.md and docs/SECURITY.md.
+4. Use docs/COMMAND_CATALOG.md and commands/catalog.json for executable operations.
 
-1. Read [Agent instructions](AGENTS.md).
-2. Read [Architecture](docs/ARCHITECTURE.md) and [Implementation plan](docs/IMPLEMENTATION_PLAN.md).
-3. Follow [Setup](docs/GETTING_STARTED.md) to prepare Creator Workspace and this repository as sibling workspaces.
-4. Use [Capabilities and providers](docs/CAPABILITIES_AND_PROVIDERS.md) for package contracts.
-5. Use [Commands and operations](docs/COMMANDS_AND_OPERATIONS.md) for the developer and agent interface.
-6. Use [Security](docs/SECURITY.md) before configuring org credentials or GitHub Environments.
+## Local operations
+Install Node.js 22+, npm 10+ and Salesforce CLI. Run npm ci, npm test and npm run validate:workspace. For org operations, authenticate with Salesforce CLI and use the root npm scripts, for example npm run sf:org:list or npm run sf:apex:test -- --target-org development --tests AccountServiceTest.
 
-## What this workspace contributes
+## GitHub operations
+The salesforce-operation.yml workflow is manually dispatched from main, selects a fixed operation and a consumer-owned GitHub Environment, and authenticates with a dedicated JWT integration user. Configure exact SF_CLI_VERSION, SF_LOGIN_URL, SF_CLIENT_ID and SF_USERNAME Environment variables plus SF_JWT_PRIVATE_KEY secret. Production should require reviewers. No pull-request workflow receives Salesforce credentials.
 
-- Provider-neutral Salesforce capabilities for orgs, metadata, Apex and data.
-- Salesforce CLI and JSforce provider implementations.
-- Salesforce-specific command scripts and reusable operation entry points.
-- Secure GitHub Actions execution using caller-owned GitHub Environments.
-- Agent-facing documentation and machine-readable package contracts.
-
-Creator Workspace continues to own generic workspace discovery, package validation, command parsing, process primitives, orchestration, operation lifecycle and observability. See the [Creator Workspace architecture](https://github.com/quriospace/creator-workspace/blob/main/docs/CREATOR_WORKSPACE_ARCHITECTURE.md).
-
-## Development status
-
-This PR establishes the package architecture, initial provider/capability contracts, security model, consumer setup and implementation roadmap. It does not claim that every Salesforce operation or a production GitHub execution workflow is complete. See the tracked checklist in [Implementation plan](docs/IMPLEMENTATION_PLAN.md) and the PR description.
-
-## HousieSalesforce and sf-augment
-
-[HousieSalesforce](https://github.com/qs-sumit/HousieSalesforce) is the reference consumer for real operational patterns. Its business-specific policies remain in that repository.
-
-[sf-augment](https://github.com/qs-sumit/sf-augment) is a separately maintained reusable Salesforce/browser automation library. Its module catalog and config-driven bootstrap are useful inputs; Salesforce Workspace will integrate it through a deliberate package dependency after its public package/bootstrap contract and canonical repository are settled. This workspace does not copy its implementation or make an unpinned dependency on its default branch.
+## Ownership
+HousieSalesforce remains the application/business-policy consumer. sf-augment remains a separately maintained project and is not pinned while its config-driven bootstrap PR is open. See docs/IMPLEMENTATION_PLAN.md for remaining external validation and integration prerequisites.

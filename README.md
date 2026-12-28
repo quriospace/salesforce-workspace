@@ -1,43 +1,34 @@
-# Consumer workspace
+# Salesforce Workspace
 
-An independently operated workspace for discovering applications across a registered workspace graph, then building, testing and deploying them.
+Salesforce Workspace is a Creator Workspace consumer workspace that contributes Salesforce-specific capabilities, providers, integrations, commands and trusted GitHub Actions execution to the Creator Workspace platform.
 
-This repository owns its application source, infrastructure targets, configuration and deployment credentials. Creator Workspace supplies the shared platform. Apps maintained in other registered workspaces can be deployed to infrastructure owned here.
+It is an extension of Creator Workspace, not a parallel platform. It does not fork or replace the `cw` CLI, workspace registry, runtime, orchestration, package contracts or generic operation engine.
 
-## Get started
+## Start here
 
-Keep this repository beside a checkout of Creator Workspace at `../creator-workspace`. See [Workspace setup](docs/GETTING_STARTED.md).
+1. Read [Agent instructions](AGENTS.md).
+2. Read [Architecture](docs/ARCHITECTURE.md) and [Implementation plan](docs/IMPLEMENTATION_PLAN.md).
+3. Follow [Setup](docs/GETTING_STARTED.md) to prepare Creator Workspace and this repository as sibling workspaces.
+4. Use [Capabilities and providers](docs/CAPABILITIES_AND_PROVIDERS.md) for package contracts.
+5. Use [Commands and operations](docs/COMMANDS_AND_OPERATIONS.md) for the developer and agent interface.
+6. Use [Security](docs/SECURITY.md) before configuring org credentials or GitHub Environments.
 
-The disposable demo app is a reference for trying the setup with your own infrastructure. Copy `.env.sample` to `.env.preview`, replace the placeholders, then run:
+## What this workspace contributes
 
-~~~sh
-npm ci
-npm run apps:list
-npm run identity:deploy:dry-run
-npm run identity:deploy
-npm run demo:resolve
-npm run demo:validate
-npm run demo:test
-npm run demo:build
-npm run demo:deploy:dry-run
-npm run demo:deploy
-~~~
+- Provider-neutral Salesforce capabilities for orgs, metadata, Apex and data.
+- Salesforce CLI and JSforce provider implementations.
+- Salesforce-specific command scripts and reusable operation entry points.
+- Secure GitHub Actions execution using caller-owned GitHub Environments.
+- Agent-facing documentation and machine-readable package contracts.
 
-The demo shortcuts use the Preview profile and `.env.preview`. Use the general `app:*` scripts to operate any app by ID, including apps owned by Creator Workspace:
+Creator Workspace continues to own generic workspace discovery, package validation, command parsing, process primitives, orchestration, operation lifecycle and observability. See the [Creator Workspace architecture](https://github.com/quriospace/creator-workspace/blob/main/docs/CREATOR_WORKSPACE_ARCHITECTURE.md).
 
-~~~sh
-npm run app:deploy -- --app identity-hub --profile preview --env-file .env.preview
-npm run app:deploy -- --app idea-garden --profile preview --env-file .env.preview
-~~~
+## Development status
 
-See [App operations](docs/DEVELOPMENT.md).
+This PR establishes the package architecture, initial provider/capability contracts, security model, consumer setup and implementation roadmap. It does not claim that every Salesforce operation or a production GitHub execution workflow is complete. See the tracked checklist in [Implementation plan](docs/IMPLEMENTATION_PLAN.md) and the PR description.
 
-## Ownership and configuration
+## HousieSalesforce and sf-augment
 
-Application source, manifests, dependencies, tests and migrations stay with the owning app. This repository supplies the infrastructure and credentials used to operate selected apps. See [Architecture](docs/ARCHITECTURE.md) and [Configuration](docs/CONFIGURATION.md).
+[HousieSalesforce](https://github.com/qs-sumit/HousieSalesforce) is the reference consumer for real operational patterns. Its business-specific policies remain in that repository.
 
-Applications using shared identity require Identity Hub to be deployed and configured first.
-
-## Documentation
-
-Start with [Agent instructions](AGENTS.md) or the [documentation index](docs/README.md).
+[sf-augment](https://github.com/qs-sumit/sf-augment) is a separately maintained reusable Salesforce/browser automation library. Its module catalog and config-driven bootstrap are useful inputs; Salesforce Workspace will integrate it through a deliberate package dependency after its public package/bootstrap contract and canonical repository are settled. This workspace does not copy its implementation or make an unpinned dependency on its default branch.

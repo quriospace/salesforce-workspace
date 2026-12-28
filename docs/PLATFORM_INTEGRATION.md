@@ -1,16 +1,27 @@
-# Platform integration
+# Creator Workspace integration
 
-This document covers only how this consumer repository connects to the sibling Creator Workspace checkout and its reusable GitHub workflows. Platform behavior is documented in the sibling repository; do not reproduce it here.
+## Platform ownership
+
+This repository registers `quriospace/creator-workspace` as a workspace source and delegates the `cw` command to the sibling Creator Workspace CLI. It does not copy platform packages or maintain an independent CLI.
+
+Creator Workspace owns:
+- workspace graph discovery and materialization;
+- application and package registry/validation;
+- generic process and operation contracts;
+- generic build, test, deploy and migration operations;
+- orchestration, CLI and observability;
+- reusable GitHub command workflows.
+
+Salesforce Workspace owns its Salesforce capabilities, operational providers, Salesforce-specific command adapters and trusted Salesforce execution workflow.
 
 ## Workspace registration
 
-The root `package.json` registers the platform checkout:
+The root `package.json` uses the existing contract:
 
-~~~json
+```json
 {
   "creatorWorkspace": {
     "contractVersion": 1,
-    "appId": "demo",
     "workspaces": [
       {
         "path": "../creator-workspace",
@@ -20,23 +31,16 @@ The root `package.json` registers the platform checkout:
     ]
   }
 }
-~~~
+```
 
-The expected local layout is two sibling directories, `creator-workspace` and `creator-workspace-kit`, beneath one parent. Keep the Creator Workspace checkout on `main` and fast-forward it before use:
+Use Creator Workspace's authoritative [workspace model](https://github.com/quriospace/creator-workspace/blob/main/docs/WORKSPACES.md) for graph traversal, materialization and dependency ownership.
 
-~~~sh
-git -C ../creator-workspace switch main
-git -C ../creator-workspace pull --ff-only origin main
-~~~
+## Package consumption
 
-Install each repository independently. Keep each lockfile and `node_modules` in its own repository; do not copy platform packages into this workspace.
+Workspace registration does not merge npm dependency installations. Salesforce packages must be installed through a documented package distribution mechanism: published version, immutable Git dependency or consumer-owned local override. Do not rely on implicit cross-workspace package linking.
 
-The registration is consumed by Creator Workspace's registry and workspace-preparation packages. See the authoritative [workspace model](https://github.com/quriospace/creator-workspace/blob/main/docs/WORKSPACES.md) for registration fields, graph traversal, source materialization and dependency preparation.
+## GitHub workflow integration
 
-## GitHub Actions caller integration
+The credential-free `.github/workflows/run-command.yml` calls Creator Workspace's reusable npm workflow for approved `npm run` scripts. It does not inject Salesforce credentials.
 
-`.github/workflows/run-command.yml` is this repository's caller workflow and should remain aligned with Creator Workspace `main`. It invokes the shared `cw` and npm reusable workflows and publishes PR-comment results. Keep repository-specific infrastructure and deployment settings in this repository's GitHub Environments.
-
-Do not copy reusable-workflow internals, job sequencing, revision selection, permission rules or credential-boundary explanations here. The single authoritative reference for those details is [Creator Workspace GitHub command workflows](https://github.com/quriospace/creator-workspace/blob/main/docs/GITHUB_WORKFLOWS.md).
-
-For the variables and secrets this consumer must configure, see [Configuration](CONFIGURATION.md).
+The future Salesforce operation workflow belongs in this repository because it selects Salesforce-specific operations and consumes the consumer repository's GitHub Environments. It must reuse Creator Workspace operation/observability APIs where available and must not duplicate the generic workflow engine. See [Security](SECURITY.md) and [Commands and operations](COMMANDS_AND_OPERATIONS.md).

@@ -4,4 +4,9 @@ dist/
 .env
 .env.*
 !.env.sample
+.sf/
+.sfdx/
+.localdevserver/
+*.key
+*.pem
 .DS_Store

@@ -1,0 +1,17 @@
+{
+  "name": "@salesforce-workspace/provider-salesforce-jsforce",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.mjs", "./package.json": "./package.json" },
+  "salesforceWorkspaceProvider": {
+    "contractVersion": 1,
+    "id": "jsforce",
+    "provides": ["salesforce.provider.data.query"]
+  },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "creatorWorkspaceValidation": { "groups": { "must": ["test"] } },
+  "peerDependencies": { "jsforce": ">=3.0.0 <4" },
+  "peerDependenciesMeta": { "jsforce": { "optional": true } },
+  "engines": { "node": ">=22.0.0" }
+}

@@ -1,43 +1,18 @@
-# Consumer workspace
+# Salesforce Workspace
 
-An independently operated workspace for discovering applications across a registered workspace graph, then building, testing and deploying them.
+Salesforce Workspace is a Creator Workspace consumer extension. It adds Salesforce-specific capabilities, providers, local command adapters, agent-facing command schemas and a trusted GitHub Actions operation workflow. It does not recreate the Creator Workspace CLI, registry, runtime, orchestration or operation engine.
 
-This repository owns its application source, infrastructure targets, configuration and deployment credentials. Creator Workspace supplies the shared platform. Apps maintained in other registered workspaces can be deployed to infrastructure owned here.
+## Start here
+1. Read AGENTS.md and docs/ARCHITECTURE.md.
+2. Follow docs/GETTING_STARTED.md.
+3. Review docs/CAPABILITIES_AND_PROVIDERS.md and docs/SECURITY.md.
+4. Use docs/COMMAND_CATALOG.md and commands/catalog.json for executable operations.
 
-## Get started
+## Local operations
+Install Node.js 22+, npm 10+ and Salesforce CLI. Run npm ci, npm test and npm run validate:workspace. For org operations, authenticate with Salesforce CLI and use the root npm scripts, for example npm run sf:org:list or npm run sf:apex:test -- --target-org development --tests AccountServiceTest.
 
-Keep this repository beside a checkout of Creator Workspace at `../creator-workspace`. See [Workspace setup](docs/GETTING_STARTED.md).
+## GitHub operations
+The salesforce-operation.yml workflow is manually dispatched from main, selects a fixed operation and a consumer-owned GitHub Environment, and authenticates with a dedicated JWT integration user. Configure exact SF_CLI_VERSION, SF_LOGIN_URL, SF_CLIENT_ID and SF_USERNAME Environment variables plus SF_JWT_PRIVATE_KEY secret. Production should require reviewers. No pull-request workflow receives Salesforce credentials.
 
-The disposable demo app is a reference for trying the setup with your own infrastructure. Copy `.env.sample` to `.env.preview`, replace the placeholders, then run:
-
-~~~sh
-npm ci
-npm run apps:list
-npm run identity:deploy:dry-run
-npm run identity:deploy
-npm run demo:resolve
-npm run demo:validate
-npm run demo:test
-npm run demo:build
-npm run demo:deploy:dry-run
-npm run demo:deploy
-~~~
-
-The demo shortcuts use the Preview profile and `.env.preview`. Use the general `app:*` scripts to operate any app by ID, including apps owned by Creator Workspace:
-
-~~~sh
-npm run app:deploy -- --app identity-hub --profile preview --env-file .env.preview
-npm run app:deploy -- --app idea-garden --profile preview --env-file .env.preview
-~~~
-
-See [App operations](docs/DEVELOPMENT.md).
-
-## Ownership and configuration
-
-Application source, manifests, dependencies, tests and migrations stay with the owning app. This repository supplies the infrastructure and credentials used to operate selected apps. See [Architecture](docs/ARCHITECTURE.md) and [Configuration](docs/CONFIGURATION.md).
-
-Applications using shared identity require Identity Hub to be deployed and configured first.
-
-## Documentation
-
-Start with [Agent instructions](AGENTS.md) or the [documentation index](docs/README.md).
+## Ownership
+HousieSalesforce remains the application/business-policy consumer. sf-augment remains a separately maintained project and is not pinned while its config-driven bootstrap PR is open. See docs/IMPLEMENTATION_PLAN.md for remaining external validation and integration prerequisites.

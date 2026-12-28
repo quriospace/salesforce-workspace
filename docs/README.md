@@ -1,9 +1,14 @@
 # Documentation
 
-- [Setup](GETTING_STARTED.md) — sibling checkout, dependency installation and first operations.
-- [Architecture and ownership](ARCHITECTURE.md) — what this workspace owns versus each application's source workspace.
-- [App operations](DEVELOPMENT.md) — consumer scripts, deployment configuration and Identity Hub dependencies.
-- [Configuration and credentials](CONFIGURATION.md) — this repository's environment variables, secrets and local files.
-- [Platform integration](PLATFORM_INTEGRATION.md) — workspace registration and caller-repository integration.
+- [Architecture](ARCHITECTURE.md) — relationship to Creator Workspace, package boundaries and dependency direction.
+- [Capabilities and providers](CAPABILITIES_AND_PROVIDERS.md) — domain contracts and implementation responsibilities.
+- [Commands and operations](COMMANDS_AND_OPERATIONS.md) — local, agent and GitHub Actions command surfaces.
+- [Command catalog](COMMAND_CATALOG.md) — agent-facing command inventory and implementation status.
+- [Security](SECURITY.md) — authentication, token handling, environment isolation and approval policy.
+- [Setup](GETTING_STARTED.md) — sibling checkout, dependency preparation and first use.
+- [Configuration](CONFIGURATION.md) — org aliases, local environment and GitHub Environment settings.
+- [Development](DEVELOPMENT.md) — package checks and operation guidance.
+- [Platform integration](PLATFORM_INTEGRATION.md) — Creator Workspace registration and workflow boundaries.
+- [Implementation plan](IMPLEMENTATION_PLAN.md) — phases, decisions, acceptance criteria and outstanding work.
 
-The root [README](../README.md) is the project overview. [Agent instructions](../AGENTS.md) are the primary entry point for contributors and link to the authoritative Creator Workspace docs and package APIs. Platform architecture, contracts, CLI behavior, operation lifecycle and GitHub workflow mechanics are documented in the [Creator Workspace documentation index](https://github.com/quriospace/creator-workspace/blob/main/docs/README.md). For workspace registration and preparation, see its [workspace model](https://github.com/quriospace/creator-workspace/blob/main/docs/WORKSPACES.md); update those source documents rather than copying their explanations here.
+Creator Workspace remains authoritative for generic platform behavior. Start with its [documentation index](https://github.com/quriospace/creator-workspace/blob/main/docs/README.md).

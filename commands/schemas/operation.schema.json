@@ -1,0 +1,10 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"Salesforce Workspace operation input","type":"object",
+ "properties":{
+  "targetOrg":{"type":"string","minLength":1},"manifest":{"type":"string","minLength":1},"sourceDir":{"type":"string","minLength":1},
+  "metadataType":{"type":"string","minLength":1},"apexFile":{"type":"string","minLength":1},
+  "tests":{"type":"array","items":{"type":"string","minLength":1},"minItems":1},
+  "soql":{"type":"string","pattern":"^\\\\s*SELECT\\\\b","maxLength":20000},
+  "checkOnly":{"type":"boolean"},"waitMinutes":{"type":"integer","minimum":1,"maximum":60}
+ },"additionalProperties":false
+}

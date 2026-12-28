@@ -1,0 +1,16 @@
+{
+  "name": "@salesforce-workspace/capability-salesforce-apex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.mjs", "./package.json": "./package.json" },
+  "creatorWorkspaceCapability": {
+    "contractVersion": 1,
+    "id": "salesforce-apex",
+    "entry": "./src/index.mjs",
+    "requires": ["salesforce.provider.apex.execute", "salesforce.provider.apex.test"],
+    "provides": ["salesforce.apex.execute", "salesforce.apex.test"]
+  },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "creatorWorkspaceValidation": { "groups": { "must": ["test"] } }
+}

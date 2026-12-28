@@ -1,56 +1,13 @@
 # Setup
 
-## Workspace checkout
+Keep Creator Workspace and Salesforce Workspace as sibling repositories. Install their dependencies independently with npm ci. Run npm run cw:validate, npm run validate:workspace and npm test.
 
-Keep this repository beside Creator Workspace:
+The cw script delegates to the sibling Creator Workspace CLI. Since that sibling checkout is already the registered local workspace source, do not run workspaces prepare against it: Creator Workspace deliberately refuses to overwrite a pre-existing workspace directory. Use the Creator Workspace preparation workflow only when materializing a missing registered remote workspace from a supported bootstrap context.
 
-~~~sh
-mkdir -p ~/projects/workspaces
-cd ~/projects/workspaces
-git clone https://github.com/quriospace/creator-workspace.git
-git clone <your-repository-url> creator-workspace-kit
-cd creator-workspace-kit
-~~~
+Install Salesforce CLI locally and authenticate using sf org login web --alias development. Salesforce CLI is an external executable and is not installed dynamically by package operations.
 
-The root `package.json` registers the sibling checkout at `../creator-workspace` on `main`. Keep it on that branch and fast-forward it before working.
+Local Salesforce commands are exposed as npm run sf:<operation> -- <options>. See COMMAND_CATALOG.md. All remote operations except org listing require an explicit --target-org alias. File arguments must stay within the project root.
 
-## Install dependencies
+For GitHub execution, dispatch salesforce-operation.yml from main. Configure the consumer's Development, UAT and Production GitHub Environments with SF_CLI_VERSION, SF_LOGIN_URL, SF_CLIENT_ID and SF_USERNAME variables and SF_JWT_PRIVATE_KEY secret. Production should require reviewers. The workflow uses JWT authentication and a fixed operation selector; it does not run PR code with credentials.
 
-Each repository has its own dependency graph and lockfile:
-
-~~~sh
-cd ../creator-workspace
-git switch main
-git pull --ff-only origin main
-npm ci
-cd ../creator-workspace-kit
-npm ci
-~~~
-
-Use `npm install` only when intentionally changing this repository's lockfile, and commit the manifest and lockfile together. Do not copy platform packages here or combine lockfiles.
-
-For the platform's workspace discovery and preparation behavior, see [Creator Workspace's workspace model](https://github.com/quriospace/creator-workspace/blob/main/docs/WORKSPACES.md).
-
-## Configure deployment environments
-
-Create GitHub Environments named exactly `Development` and `Production`. Add the consumer-specific variables and secrets listed in [Configuration](CONFIGURATION.md) to both, using separate resources and credentials. Configure Production reviewers according to your deployment policy.
-
-Creator Workspace is public and the registered sibling checkout is fetched from `main`.
-
-## First app operations
-
-Copy `.env.sample` to `.env.preview` and replace every placeholder. The disposable demo shortcuts use that file and the Preview profile:
-
-~~~sh
-npm run apps:list
-npm run identity:deploy:dry-run
-npm run identity:deploy
-npm run demo:resolve
-npm run demo:validate
-npm run demo:test
-npm run demo:build
-npm run demo:deploy:dry-run
-npm run demo:deploy
-~~~
-
-Use the demo to confirm your account and domain configuration, then adapt it for your own app or remove it. See [App operations](DEVELOPMENT.md) for the consumer script examples and [Configuration](CONFIGURATION.md) for required values.
+A consuming project registers Creator Workspace and Salesforce Workspace as workspace sources but installs Salesforce packages explicitly through a published version, immutable Git dependency or consumer-owned local override. Registration does not merge npm dependency installations. Do not register Salesforce Workspace as an application.
